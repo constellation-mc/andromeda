@@ -58,7 +58,7 @@ public class ItemFrameTooltipsClient {
   private void inGameTooltips() {
     HudElementRegistry.attachElementAfter(
         VanillaHudElements.CROSSHAIR, TOOLTIP_HUD, (context, tickCounter) -> {
-          if (Minecraft.getInstance().screen == null) {
+          if (Minecraft.getInstance().gui.screen() == null) {
             var client = Minecraft.getInstance();
 
             if (action != null) {
@@ -137,7 +137,8 @@ public class ItemFrameTooltipsClient {
             matrices.translate(smoothX - (int) smoothX, 0);
             return new Vector2i((int) smoothX, y);
           },
-          null);
+          null,
+          false);
     } finally {
       GlobalAlphaController.MODIFIER.remove();
     }

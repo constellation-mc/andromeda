@@ -1,46 +1,38 @@
 package dev.zenfyr.andromeda.modules.blocks.bed.safe.mixin;
 
+import com.llamalad7.mixinextras.injector.ModifyExpressionValue;
+import com.llamalad7.mixinextras.sugar.Local;
 import dev.zenfyr.andromeda.modules.blocks.bed.safe.Safe;
 import dev.zenfyr.pulsar.api.util.TextUtil;
 import net.minecraft.core.BlockPos;
-import net.minecraft.world.InteractionResult;
-import net.minecraft.world.attribute.EnvironmentAttributes;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.level.Level;
-import net.minecraft.world.level.block.BedBlock;
+import net.minecraft.world.level.block.AbstractBedBlock;
 import net.minecraft.world.level.block.Block;
-import net.minecraft.world.level.block.state.BlockState;
-import net.minecraft.world.phys.BlockHitResult;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.injection.At;
-import org.spongepowered.asm.mixin.injection.Inject;
-import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
 
-@Mixin(BedBlock.class)
+@Mixin(AbstractBedBlock.class)
 abstract class BedBlockMixin extends Block {
 
   public BedBlockMixin(Properties settings) {
     super(settings);
   }
 
-  @Inject(at = @At("HEAD"), method = "useWithoutItem", cancellable = true)
-  public void andromeda$onUse(
-      BlockState state,
-      Level level,
-      BlockPos pos,
-      Player player,
-      BlockHitResult hitResult,
-      CallbackInfoReturnable<InteractionResult> cir) {
-    if (level.isClientSide()) return;
+  @ModifyExpressionValue(
+      at = @At(value = "INVOKE", target = "Lnet/minecraft/world/attribute/BedRule;destroyOnUse()Z"),
+      method = "useWithoutItem")
+  public boolean andromeda$onUse(
+      boolean original,
+      @Local(argsOnly = true, name = "level") Level level,
+      @Local(argsOnly = true, name = "pos") BlockPos pos,
+      @Local(argsOnly = true, name = "player") Player player) {
+    if (level.isClientSide()) return original;
 
-    if (level
-        .environmentAttributes()
-        .getValue(EnvironmentAttributes.BED_RULE, pos)
-        .explodes()) {
-      if (level.am$get(Safe.CONFIG).available) {
-        player.sendOverlayMessage(TextUtil.translatable("action.andromeda.safebeds"));
-        cir.setReturnValue(InteractionResult.SUCCESS);
-      }
+    if (original && level.am$get(Safe.CONFIG).available) {
+      player.sendOverlayMessage(TextUtil.translatable("action.andromeda.safebeds"));
+      return false;
     }
+    return original;
   }
 }

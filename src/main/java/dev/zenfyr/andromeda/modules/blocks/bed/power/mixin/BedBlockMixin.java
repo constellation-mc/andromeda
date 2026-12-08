@@ -18,7 +18,7 @@ abstract class BedBlockMixin extends Block {
 
   @ModifyExpressionValue(
       at = @At(value = "CONSTANT", args = "floatValue=5.0F"),
-      method = "useWithoutItem")
+      method = "destroyOnUse")
   public float andromeda$explosionRedirect(
       float power, @Local(argsOnly = true, name = "level") Level level) {
     if (level.isClientSide()) return power;

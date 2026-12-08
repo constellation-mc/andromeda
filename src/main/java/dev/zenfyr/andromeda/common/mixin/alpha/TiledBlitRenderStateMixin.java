@@ -15,10 +15,10 @@ public class TiledBlitRenderStateMixin {
 
   @ModifyVariable(
       at = @At(value = "LOAD"),
-      index = 14,
       method =
-          "<init>(Lcom/mojang/blaze3d/pipeline/RenderPipeline;Lnet/minecraft/client/gui/render/TextureSetup;Lorg/joml/Matrix3x2f;IIIIIIFFFFILnet/minecraft/client/gui/navigation/ScreenRectangle;Lnet/minecraft/client/gui/navigation/ScreenRectangle;)V",
-      argsOnly = true)
+          "<init>(Lcom/mojang/renderpearl/api/pipeline/RenderPipeline;Lnet/minecraft/client/gui/render/TextureSetup;Lorg/joml/Matrix3x2f;IIIIIIFFFFILnet/minecraft/client/gui/navigation/ScreenRectangle;Lnet/minecraft/client/gui/navigation/ScreenRectangle;)V",
+      argsOnly = true,
+      name = "color")
   private static int modifyColor(int color) {
     var modifier = GlobalAlphaController.MODIFIER.get();
     if (modifier == null) {

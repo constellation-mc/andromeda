@@ -2,6 +2,7 @@ package dev.zenfyr.andromeda.modules.entities.furnace_minecart_tweaks.mixin;
 
 import dev.zenfyr.andromeda.common.Andromeda;
 import dev.zenfyr.andromeda.modules.entities.furnace_minecart_tweaks.FurnaceMinecartTweaks;
+import dev.zenfyr.andromeda.modules.entities.furnace_minecart_tweaks.FurnaceUtil;
 import dev.zenfyr.pulsar.api.itemstack.ItemStackUtil;
 import dev.zenfyr.pulsar.api.platform.SupportUtil;
 import dev.zenfyr.pulsar.api.reflection.Reflect;
@@ -9,6 +10,7 @@ import dev.zenfyr.pulsar.api.util.ExceptionUtil;
 import java.lang.reflect.Field;
 import java.util.Comparator;
 import java.util.Optional;
+import net.minecraft.server.level.ServerLevel;
 import net.minecraft.world.Container;
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.vehicle.minecart.AbstractMinecart;
@@ -62,8 +64,11 @@ abstract class FurnaceMinecartIntakeMixin extends AbstractMinecart {
         if (entity instanceof Container inventory) {
           for (int i = 0; i < inventory.getContainerSize(); ++i) {
             ItemStack stack = inventory.getItem(i);
-            if (level().fuelValues().isFuel(stack)) {
-              int itemFuel = level().fuelValues().burnDuration(stack);
+            var fuel =
+                FurnaceUtil.getItemFuel((ServerLevel) this.level(), stack, this, stack, null);
+
+            if (fuel.isPresent()) {
+              int itemFuel = fuel.getAsInt();
               if ((this.fuel + (itemFuel * 2.25))
                   <= Andromeda.MAIN.get(FurnaceMinecartTweaks.CONFIG).maxFuel) {
                 ItemStackTemplate reminder = stack.getCraftingRemainder();

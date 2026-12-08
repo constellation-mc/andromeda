@@ -24,7 +24,7 @@
     "has_the_recipe": {
       "trigger": "minecraft:recipe_unlocked",
       "conditions": {
-        "recipe": "andromeda:boats/spruce_hopper_boat"
+        "recipes": "andromeda:boats/spruce_hopper_boat"
       }
     }
   },

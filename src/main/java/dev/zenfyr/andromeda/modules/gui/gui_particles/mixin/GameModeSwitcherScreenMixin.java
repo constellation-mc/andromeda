@@ -86,7 +86,7 @@ abstract class GameModeSwitcherScreenMixin extends Screen {
       Minecraft minecraft, GameModeSwitcherScreen.GameModeIcon toGameMode, CallbackInfo ci) {
     if (!AndromedaClient.CLIENT.get(GuiParticles.CONFIG).gameModeSwitcherParticles) return;
 
-    if (minecraft.screen instanceof GameModeSwitcherScreen gameModeSelectionScreen) {
+    if (minecraft.gui.screen() instanceof GameModeSwitcherScreen gameModeSelectionScreen) {
       List<GameModeSwitcherScreen.GameModeSlot> buttonWidgets =
           new ArrayList<>(gameModeSelectionScreen.slots);
       buttonWidgets.removeIf(buttonWidget -> buttonWidget.icon != toGameMode);

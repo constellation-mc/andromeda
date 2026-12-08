@@ -13,7 +13,7 @@ import org.spongepowered.asm.mixin.injection.ModifyVariable;
 @Mixin(GuiTextRenderState.class)
 public class GuiTextRenderStateMixin {
 
-  @ModifyVariable(at = @At(value = "LOAD"), index = 6, method = "<init>", argsOnly = true)
+  @ModifyVariable(at = @At(value = "LOAD"), method = "<init>", argsOnly = true, name = "color")
   private int modifyColor(int color) {
     var modifier = GlobalAlphaController.MODIFIER.get();
     if (modifier == null) {
@@ -28,7 +28,11 @@ public class GuiTextRenderStateMixin {
     }
   }
 
-  @ModifyVariable(at = @At(value = "LOAD"), index = 7, method = "<init>", argsOnly = true)
+  @ModifyVariable(
+      at = @At(value = "LOAD"),
+      method = "<init>",
+      argsOnly = true,
+      name = "backgroundColor")
   private int modifyBgColor(int color) {
     var modifier = GlobalAlphaController.MODIFIER.get();
     if (modifier == null) {

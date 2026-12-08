@@ -10,6 +10,7 @@ import net.minecraft.core.Registry;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.network.chat.Component;
+import net.minecraft.util.Prediction;
 import net.minecraft.world.effect.MobEffects;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.*;
@@ -59,7 +60,10 @@ public class RoseOfTheValley extends BlockItem {
   }
 
   public static void handleClick(ItemStack stack, ItemStack otherStack, Player player) {
-    player.getInventory().placeItemBackInInventory(new ItemStack(ROSE_OF_THE_VALLEY.orThrow()));
+    player
+        .getInventory()
+        .placeItemBackInInventory(
+            new ItemStack(ROSE_OF_THE_VALLEY.orThrow()), Prediction.PREDICTED);
     stack.shrink(1);
     otherStack.shrink(1);
     if (player.level().isClientSide()) {

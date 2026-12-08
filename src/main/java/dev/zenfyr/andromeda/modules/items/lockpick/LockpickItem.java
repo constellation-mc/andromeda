@@ -43,7 +43,7 @@ public class LockpickItem extends Item {
       if (!(user instanceof Player p && p.getAbilities().instabuild)) {
         if (c.breakAfterUse) {
           if (!user.level().isClientSide())
-            user.onEquippedItemBroken(LockpickItem.INSTANCE.orThrow(), EquipmentSlot.MAINHAND);
+            user.onEquippedItemBroken(stack, EquipmentSlot.MAINHAND);
 
           stack.shrink(1);
         }

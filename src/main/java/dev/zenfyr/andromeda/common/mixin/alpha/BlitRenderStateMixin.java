@@ -15,10 +15,10 @@ public class BlitRenderStateMixin {
 
   @ModifyVariable(
       at = @At(value = "LOAD"),
-      index = 12,
       method =
-          "<init>(Lcom/mojang/blaze3d/pipeline/RenderPipeline;Lnet/minecraft/client/gui/render/TextureSetup;Lorg/joml/Matrix3x2f;IIIIFFFFILnet/minecraft/client/gui/navigation/ScreenRectangle;Lnet/minecraft/client/gui/navigation/ScreenRectangle;)V",
-      argsOnly = true)
+          "<init>(Lcom/mojang/renderpearl/api/pipeline/RenderPipeline;Lnet/minecraft/client/gui/render/TextureSetup;Lorg/joml/Matrix3x2fc;IIIIFFFFILnet/minecraft/client/gui/navigation/ScreenRectangle;Lnet/minecraft/client/gui/navigation/ScreenRectangle;)V",
+      argsOnly = true,
+      name = "color")
   private static int modifyColor(int color) {
     var modifier = GlobalAlphaController.MODIFIER.get();
     if (modifier == null) {

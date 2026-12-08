@@ -24,7 +24,7 @@
     "has_the_recipe": {
       "trigger": "minecraft:recipe_unlocked",
       "conditions": {
-        "recipe": "andromeda:minecarts/jukebox_minecart"
+        "recipes": "andromeda:minecarts/jukebox_minecart"
       }
     }
   },

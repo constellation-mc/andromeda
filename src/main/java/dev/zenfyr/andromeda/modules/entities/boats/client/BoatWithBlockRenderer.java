@@ -38,39 +38,39 @@ public class BoatWithBlockRenderer extends BoatRenderer {
 
   @Override
   public void submit(
-      BoatRenderState boatRenderState,
+      BoatRenderState state,
       PoseStack poseStack,
       SubmitNodeCollector submitNodeCollector,
       CameraRenderState cameraRenderState) {
-    super.submit(boatRenderState, poseStack, submitNodeCollector, cameraRenderState);
+    super.submit(state, poseStack, submitNodeCollector, cameraRenderState);
     BlockModelRenderState displayBlockModel =
-        ((RenderStateDuck) boatRenderState).andromeda$blockRenderState();
+        ((RenderStateDuck) state).andromeda$blockRenderState();
     if (blockState == null || displayBlockModel.isEmpty()) return;
 
     poseStack.pushPose();
     // poseStack.translate(0.0F, 0.375F, 0.0F);
-    poseStack.mulPose(Axis.YP.rotationDegrees(180.0F - boatRenderState.yRot));
-    float f = boatRenderState.hurtTime;
-    if (f > 0.0F) {
-      poseStack.mulPose(Axis.XP.rotationDegrees(
-          Mth.sin(f) * f * boatRenderState.damageTime / 10.0F * boatRenderState.hurtDir));
+    poseStack.rotateDegrees(Axis.YP, 180.0F - state.yRot);
+    float hurt = state.hurtTime;
+    if (hurt > 0.0F) {
+      poseStack.rotateDegrees(
+          Axis.XP, Mth.sin(hurt) * hurt * state.damageTime / 10.0F * state.hurtDir);
     }
 
-    if (!boatRenderState.isUnderWater && !Mth.equal(boatRenderState.bubbleAngle, 0.0F)) {
-      poseStack.mulPose(new Quaternionf()
-          .setAngleAxis(boatRenderState.bubbleAngle * (float) (Math.PI / 180.0), 1.0F, 0.0F, 1.0F));
+    if (!state.isUnderWater && !Mth.equal(state.bubbleAngle, 0.0F)) {
+      poseStack.rotate(new Quaternionf()
+          .setAngleAxis(state.bubbleAngle * (float) (Math.PI / 180.0), 1.0F, 0.0F, 1.0F));
     }
 
     poseStack.scale(0.8f, 0.8f, 0.8f);
     poseStack.translate(0.5f, offset.x(), offset.y());
-    poseStack.mulPose(Axis.YP.rotationDegrees(-180.0f));
+    poseStack.rotateDegrees(Axis.YP, -180.0F);
 
     displayBlockModel.submit(
         poseStack,
         submitNodeCollector,
-        boatRenderState.lightCoords,
+        state.lightCoords,
         OverlayTexture.NO_OVERLAY,
-        boatRenderState.outlineColor);
+        state.outlineColor);
 
     poseStack.popPose();
   }

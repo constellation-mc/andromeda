@@ -5,6 +5,7 @@ import dev.zenfyr.andromeda.modules.items.minecart_block_picking.PickUpBehaviorH
 import dev.zenfyr.andromeda.modules.items.minecart_block_picking.PlaceBehaviorHandler;
 import net.minecraft.core.BlockPos;
 import net.minecraft.tags.BlockTags;
+import net.minecraft.util.Prediction;
 import net.minecraft.world.InteractionResult;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.entity.vehicle.minecart.AbstractMinecart;
@@ -75,7 +76,7 @@ abstract class MinecartItemMixin extends Item {
           if (stack1 == null || stack1.isEmpty()) return;
 
           if (!player.isCreative()) stack.shrink(1);
-          player.getInventory().placeItemBackInInventory(stack1);
+          player.getInventory().placeItemBackInInventory(stack1, Prediction.SERVER_ONLY);
           level.destroyBlock(pos, false);
         }
         cir.setReturnValue(InteractionResult.SUCCESS);

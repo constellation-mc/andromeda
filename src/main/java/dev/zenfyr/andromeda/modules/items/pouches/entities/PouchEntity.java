@@ -21,6 +21,7 @@ import net.minecraft.network.syncher.EntityDataSerializers;
 import net.minecraft.network.syncher.SynchedEntityData;
 import net.minecraft.resources.ResourceKey;
 import net.minecraft.server.level.ServerLevel;
+import net.minecraft.util.Prediction;
 import net.minecraft.world.Container;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.EntityType;
@@ -101,7 +102,9 @@ public class PouchEntity extends ThrowableItemProjectile {
       var table = MiscUtil.getLootTable(level(), this.getPouchType().getLootId(getItem()));
 
       if (entity instanceof Player pe) {
-        table.getRandomItems(context, stack -> pe.getInventory().placeItemBackInInventory(stack));
+        table.getRandomItems(
+            context,
+            stack -> pe.getInventory().placeItemBackInInventory(stack, Prediction.PREDICTED));
         return;
       } else if (entity instanceof InventoryCarrier io) {
         var storage = ContainerStorage.of(io.getInventory(), null);

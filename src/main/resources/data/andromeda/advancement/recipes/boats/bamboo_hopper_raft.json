@@ -24,7 +24,7 @@
     "has_the_recipe": {
       "trigger": "minecraft:recipe_unlocked",
       "conditions": {
-        "recipe": "andromeda:boats/bamboo_hopper_raft"
+        "recipes": "andromeda:boats/bamboo_hopper_raft"
       }
     }
   },

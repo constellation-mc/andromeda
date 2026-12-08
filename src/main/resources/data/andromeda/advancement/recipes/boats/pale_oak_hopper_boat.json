@@ -24,7 +24,7 @@
     "has_the_recipe": {
       "trigger": "minecraft:recipe_unlocked",
       "conditions": {
-        "recipe": "andromeda:boats/pale_oak_hopper_boat"
+        "recipes": "andromeda:boats/pale_oak_hopper_boat"
       }
     }
   },

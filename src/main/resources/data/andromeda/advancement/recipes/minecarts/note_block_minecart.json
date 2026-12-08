@@ -24,7 +24,7 @@
     "has_the_recipe": {
       "trigger": "minecraft:recipe_unlocked",
       "conditions": {
-        "recipe": "andromeda:minecarts/note_block_minecart"
+        "recipes": "andromeda:minecarts/note_block_minecart"
       }
     }
   },

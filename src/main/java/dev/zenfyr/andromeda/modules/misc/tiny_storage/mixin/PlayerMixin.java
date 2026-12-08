@@ -3,6 +3,7 @@ package dev.zenfyr.andromeda.modules.misc.tiny_storage.mixin;
 import dev.zenfyr.andromeda.common.Andromeda;
 import dev.zenfyr.andromeda.modules.misc.tiny_storage.TinyStorage;
 import dev.zenfyr.pulsar.api.nbt.NbtUtil;
+import net.minecraft.util.Prediction;
 import net.minecraft.world.entity.item.ItemEntity;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.inventory.InventoryMenu;
@@ -26,8 +27,8 @@ abstract class PlayerMixin {
   @Final
   public InventoryMenu inventoryMenu;
 
-  @Shadow
-  public abstract @Nullable ItemEntity drop(ItemStack itemStack, boolean thrownFromHand);
+  public abstract @Nullable ItemEntity drop(
+      ItemStack itemStack, boolean thrownFromHand, Prediction prediction);
 
   @Inject(at = @At("TAIL"), method = "addAdditionalSaveData")
   private void andromeda$writeNbt(ValueOutput output, CallbackInfo ci) {
@@ -57,7 +58,7 @@ abstract class PlayerMixin {
       if (!stack.isEmpty()
           && EnchantmentHelper.has(stack, EnchantmentEffectComponents.PREVENT_EQUIPMENT_DROP))
         continue;
-      this.drop(stack, true);
+      this.drop(stack, true, Prediction.PREDICTED);
     }
   }
 }

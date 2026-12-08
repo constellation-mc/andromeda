@@ -2,6 +2,9 @@ package dev.zenfyr.andromeda.modules.entities.furnace_minecart_tweaks.mixin;
 
 import dev.zenfyr.andromeda.common.Andromeda;
 import dev.zenfyr.andromeda.modules.entities.furnace_minecart_tweaks.FurnaceMinecartTweaks;
+import dev.zenfyr.andromeda.modules.entities.furnace_minecart_tweaks.FurnaceUtil;
+import net.minecraft.server.level.ServerLevel;
+import net.minecraft.util.Prediction;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.InteractionResult;
 import net.minecraft.world.entity.player.Player;
@@ -34,13 +37,18 @@ abstract class FurnaceMinecartMixin {
     ItemStack stack = player.getItemInHand(hand);
 
     MinecartFurnace furnaceMinecart = (MinecartFurnace) (Object) this;
-    if (furnaceMinecart.level().fuelValues().isFuel(stack)) {
-      int itemFuel = furnaceMinecart.level().fuelValues().burnDuration(stack);
+    var fuel = FurnaceUtil.getItemFuel(
+        (ServerLevel) furnaceMinecart.level(), stack, furnaceMinecart, stack, player);
+    if (fuel.isPresent()) {
+      int itemFuel = fuel.getAsInt();
       if ((this.fuel + (itemFuel * 2.25))
           <= Andromeda.MAIN.get(FurnaceMinecartTweaks.CONFIG).maxFuel) {
         if (!player.getAbilities().instabuild) {
           ItemStackTemplate reminder = stack.getCraftingRemainder();
-          if (reminder != null) player.getInventory().placeItemBackInInventory(reminder.create());
+          if (reminder != null)
+            player
+                .getInventory()
+                .placeItemBackInInventory(reminder.create(), Prediction.SERVER_ONLY);
           stack.shrink(1);
         }
 
