@@ -35,8 +35,9 @@ abstract class FurnaceMinecartMixin {
       Vec3 location,
       CallbackInfoReturnable<InteractionResult> cir) {
     ItemStack stack = player.getItemInHand(hand);
-
     MinecartFurnace furnaceMinecart = (MinecartFurnace) (Object) this;
+    if (furnaceMinecart.level().isClientSide()) return;
+
     var fuel = FurnaceUtil.getItemFuel(
         (ServerLevel) furnaceMinecart.level(), stack, furnaceMinecart, stack, player);
     if (fuel.isPresent()) {

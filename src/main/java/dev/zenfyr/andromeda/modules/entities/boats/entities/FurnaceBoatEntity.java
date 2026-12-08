@@ -84,6 +84,8 @@ public class FurnaceBoatEntity extends BoatEntityWithBlock {
   @Override
   public InteractionResult interact(Player player, InteractionHand hand, Vec3 location) {
     ItemStack stack = player.getItemInHand(hand);
+    if (this.level().isClientSide()) return InteractionResult.CONSUME;
+
     var fuel = FurnaceUtil.getItemFuel((ServerLevel) this.level(), stack, this, stack, player);
 
     if (fuel.isPresent()) {
