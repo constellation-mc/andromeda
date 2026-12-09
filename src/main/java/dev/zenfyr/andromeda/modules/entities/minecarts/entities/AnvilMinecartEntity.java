@@ -1,11 +1,8 @@
 package dev.zenfyr.andromeda.modules.entities.minecarts.entities;
 
-import dev.zenfyr.andromeda.bootstrap.ModuleManager;
-import dev.zenfyr.andromeda.modules.entities.minecart_speed_control.MinecartSpeedControl;
 import dev.zenfyr.andromeda.modules.entities.minecarts.MinecartEntities;
 import dev.zenfyr.andromeda.modules.entities.minecarts.MinecartItems;
 import dev.zenfyr.pulsar.api.util.MathUtil;
-import java.util.Optional;
 import net.minecraft.core.Direction;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.util.Mth;
@@ -61,19 +58,9 @@ public class AnvilMinecartEntity extends AbstractMinecart {
     return MinecartItems.ANVIL_MINECART.orThrow();
   }
 
-  @SuppressWarnings("OptionalUsedAsFieldOrParameterType")
-  private static final Optional<MinecartSpeedControl> optional =
-      ModuleManager.get().get(MinecartSpeedControl.class);
-
   @Override
   public double getMaxSpeed(ServerLevel level) {
-    double d = (this.isInWater() ? 0.08 : 0.1) / 20.0;
-    return optional
-        .map(ms -> {
-          var c = level().am$get(MinecartSpeedControl.CONFIG);
-          return c.available ? d * c.modifier : d;
-        })
-        .orElse(d);
+    return (this.isInWater() ? 0.08 : 0.1) / 20.0;
   }
 
   @Override
