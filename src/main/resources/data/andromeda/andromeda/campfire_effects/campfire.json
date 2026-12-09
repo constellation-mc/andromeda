@@ -3,9 +3,9 @@
     "range": 10.0,
     "affectsPassive": true,
     "condition": {
-      "condition": "minecraft:block_state_property",
-      "block": "minecraft:campfire",
-      "properties": {
+      "type": "minecraft:match_block",
+      "blocks": "minecraft:campfire",
+      "state": {
         "lit": "true"
       }
     },

@@ -1,6 +1,7 @@
 package dev.zenfyr.andromeda.modules.blocks.campfire_effects;
 
 import com.mojang.serialization.Codec;
+import com.mojang.serialization.JsonOps;
 import com.mojang.serialization.codecs.RecordCodecBuilder;
 import dev.zenfyr.andromeda.common.Andromeda;
 import dev.zenfyr.pulsar.api.codec.ExtraCodecs;
@@ -10,8 +11,10 @@ import dev.zenfyr.pulsar.api.resources.ReloadListenerType;
 import dev.zenfyr.pulsar.api.resources.ServerReloadListenersEvent;
 import java.util.*;
 import net.minecraft.core.Holder;
+import net.minecraft.core.HolderLookup;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.resources.Identifier;
+import net.minecraft.resources.RegistryOps;
 import net.minecraft.server.packs.resources.ResourceManager;
 import net.minecraft.world.effect.MobEffect;
 import net.minecraft.world.level.block.Block;
@@ -61,7 +64,7 @@ public class CampfireEffectsData {
 
   public static void init() {
     ServerReloadListenersEvent.EVENT.listen(
-        context -> context.register(RELOADER.identifier(), new Reloader()));
+        context -> context.register(RELOADER.identifier(), new Reloader(context.registryAccess())));
   }
 
   public static class Reloader
@@ -69,8 +72,8 @@ public class CampfireEffectsData {
 
     @Nullable private Map<Holder<Block>, CampfireEffectsEntry> map;
 
-    protected Reloader() {
-      super(RELOADER.identifier(), BASE_HOLDER);
+    protected Reloader(HolderLookup.Provider provider) {
+      super(RegistryOps.create(JsonOps.INSTANCE, provider), RELOADER.identifier(), BASE_HOLDER);
     }
 
     public CampfireEffectsEntry get(Holder<Block> block) {
