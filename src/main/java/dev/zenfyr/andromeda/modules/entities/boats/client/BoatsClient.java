@@ -3,6 +3,7 @@ package dev.zenfyr.andromeda.modules.entities.boats.client;
 import dev.zenfyr.andromeda.common.Andromeda;
 import dev.zenfyr.andromeda.modules.entities.boats.BoatTypes;
 import dev.zenfyr.andromeda.modules.entities.boats.Boats;
+import net.minecraft.client.core.registries.BuiltInClientRegistries;
 import net.minecraft.client.model.geom.ModelLayerLocation;
 import net.minecraft.client.renderer.entity.EntityRenderers;
 import net.minecraft.core.registries.BuiltInRegistries;
@@ -21,6 +22,7 @@ public class BoatsClient {
         new ModelLayerLocation(Identifier.tryBuild("minecraft", "boat/" + type.material()), "main");
 
     EntityRenderers.register(
+        BuiltInClientRegistries.ENTITY_RENDERER,
         entityType,
         context -> new BoatWithBlockRenderer(
             context, variant.state(), type.model().offset(), modelLocation));

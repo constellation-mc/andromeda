@@ -12,12 +12,8 @@ public class LavaDisintegratorClient {
 
   public static void spawnLavaParticles(int count) {
     var client = Minecraft.getInstance();
-    int x = (int) (client.mouseHandler.xpos()
-        * (double) client.getWindow().getGuiScaledWidth()
-        / (double) client.getWindow().getScreenWidth());
-    int y = (int) (client.mouseHandler.ypos()
-        * (double) client.getWindow().getGuiScaledHeight()
-        / (double) client.getWindow().getScreenHeight());
+    int x = (int) (client.mouseHandler.getScaledXPos(client.getWindow()));
+    int y = (int) (client.mouseHandler.getScaledYPos(client.getWindow()));
     for (int i = 0; i < count; i++) {
       ScreenParticles.get(client)
           .addParticle(

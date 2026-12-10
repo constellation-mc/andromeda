@@ -20,6 +20,7 @@ import net.minecraft.IdentifierException;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Registry;
 import net.minecraft.core.component.DataComponents;
+import net.minecraft.core.dispenser.DispenseBehaviorIds;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.nbt.NbtOps;
@@ -55,7 +56,10 @@ public class MinecartItems {
       SPAWNER_MINECART.init(Registry.register(
           BuiltInRegistries.ITEM,
           key,
-          new SpawnerMinecartItem(new Item.Properties().setId(key).stacksTo(1))));
+          new SpawnerMinecartItem(new Item.Properties()
+              .setId(key)
+              .stacksTo(1)
+              .dispensed(DispenseBehaviorIds.MINECART))));
     }
 
     if (config.isAnvilMinecartOn) {
@@ -65,7 +69,10 @@ public class MinecartItems {
           key,
           new AndromedaMinecartItem<>(
               MinecartEntities.ANVIL_MINECART_ENTITY,
-              new Item.Properties().setId(key).stacksTo(1))));
+              new Item.Properties()
+                  .setId(key)
+                  .stacksTo(1)
+                  .dispensed(DispenseBehaviorIds.MINECART))));
     }
 
     if (config.isNoteBlockMinecartOn) {
@@ -73,7 +80,10 @@ public class MinecartItems {
       NOTE_BLOCK_MINECART.init(Registry.register(
           BuiltInRegistries.ITEM,
           key,
-          new NoteBlockMinecartItem(new Item.Properties().setId(key).stacksTo(1))));
+          new NoteBlockMinecartItem(new Item.Properties()
+              .setId(key)
+              .stacksTo(1)
+              .dispensed(DispenseBehaviorIds.MINECART))));
     }
 
     if (config.isJukeboxMinecartOn) {
@@ -81,7 +91,10 @@ public class MinecartItems {
       JUKEBOX_MINECART.init(Registry.register(
           BuiltInRegistries.ITEM,
           key,
-          new JukeboxMinecartItem(new Item.Properties().setId(key).stacksTo(1))));
+          new JukeboxMinecartItem(new Item.Properties()
+              .setId(key)
+              .stacksTo(1)
+              .dispensed(DispenseBehaviorIds.MINECART))));
     }
 
     List<Keeper<? extends ItemLike>> minecarts =

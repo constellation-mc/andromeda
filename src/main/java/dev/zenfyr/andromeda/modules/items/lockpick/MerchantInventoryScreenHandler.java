@@ -28,17 +28,18 @@ public class MerchantInventoryScreenHandler extends AbstractContainerMenu {
     int i = -3 * 18;
 
     for (int k = 0; k < 8; ++k) {
-      this.addSlot(new Slot(inventory, k, 17 + k * 18, 18));
+      this.addSlot(new Slot(inventory, k, 17 + k * 18, 18, Slot.Section.CONTAINER));
     }
 
     for (int j = 0; j < 3; ++j) {
       for (int k = 0; k < 9; ++k) {
-        this.addSlot(new Slot(playerInventory, k + j * 9 + 9, 8 + k * 18, 104 + j * 18 + i));
+        this.addSlot(new Slot(
+            playerInventory, k + j * 9 + 9, 8 + k * 18, 104 + j * 18 + i, Slot.Section.CONTAINER));
       }
     }
 
     for (int j = 0; j < 9; ++j) {
-      this.addSlot(new Slot(playerInventory, j, 8 + j * 18, 162 + i));
+      this.addSlot(new Slot(playerInventory, j, 8 + j * 18, 162 + i, Slot.Section.CONTAINER));
     }
   }
 

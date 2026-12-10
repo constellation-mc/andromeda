@@ -40,9 +40,7 @@ abstract class GuiGraphicsExtractorMixin {
               value = "INVOKE",
               target =
                   "Lnet/minecraft/client/gui/screens/inventory/tooltip/ClientTooltipPositioner;positionTooltip(IIIIII)Lorg/joml/Vector2ic;"),
-      method = {
-        "tooltip(Lnet/minecraft/client/gui/Font;Ljava/util/List;IILnet/minecraft/client/gui/screens/inventory/tooltip/ClientTooltipPositioner;Lnet/minecraft/resources/Identifier;Z)V"
-      })
+      method = {"tooltip"})
   private Vector2ic andromeda$smoothTooltip(
       Vector2ic vic,
       @Local(argsOnly = true, name = "xo") int xo,
@@ -51,12 +49,12 @@ abstract class GuiGraphicsExtractorMixin {
     if (andromeda$makeSmooth(xo, yo)) {
       var c = AndromedaClient.CLIENT.get(SmoothTooltips.CONFIG);
       if (smoothPos == null) smoothPos = new Vector2d(xo, yo);
-      smoothPos.x = Mth.clamp(
+      smoothPos.x = Math.clamp(
           Mth.lerp(
               c.deltaX * minecraft.getDeltaTracker().getGameTimeDeltaTicks(), smoothPos.x, vic.x()),
           vic.x() - c.clampX,
           vic.x() + c.clampX);
-      smoothPos.y = Mth.clamp(
+      smoothPos.y = Math.clamp(
           Mth.lerp(
               c.deltaY * minecraft.getDeltaTracker().getGameTimeDeltaTicks(), smoothPos.y, vic.y()),
           vic.y() - c.clampY,
@@ -72,13 +70,9 @@ abstract class GuiGraphicsExtractorMixin {
   }
 
   @Unique private boolean andromeda$makeSmooth(int x, int y) {
-    double mX = (this.minecraft.mouseHandler.xpos()
-        * this.minecraft.getWindow().getGuiScaledWidth()
-        / this.minecraft.getWindow().getScreenWidth());
+    double mX = (this.minecraft.mouseHandler.getScaledXPos(this.minecraft.getWindow()));
     if ((int) mX != x) return false;
-    double mY = (this.minecraft.mouseHandler.ypos()
-        * this.minecraft.getWindow().getGuiScaledHeight()
-        / this.minecraft.getWindow().getScreenHeight());
+    double mY = (this.minecraft.mouseHandler.getScaledYPos(this.minecraft.getWindow()));
     return (int) mY == y;
   }
 
@@ -88,9 +82,7 @@ abstract class GuiGraphicsExtractorMixin {
               value = "INVOKE",
               target = "Lorg/joml/Matrix3x2fStack;popMatrix()Lorg/joml/Matrix3x2fStack;",
               shift = At.Shift.AFTER),
-      method = {
-        "tooltip(Lnet/minecraft/client/gui/Font;Ljava/util/List;IILnet/minecraft/client/gui/screens/inventory/tooltip/ClientTooltipPositioner;Lnet/minecraft/resources/Identifier;Z)V"
-      })
+      method = {"tooltip"})
   private void andromeda$popMatrix(CallbackInfo ci, @Share("popMatrix") LocalBooleanRef popMatrix) {
     if (popMatrix.get()) this.pose.popMatrix();
   }

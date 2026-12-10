@@ -7,6 +7,7 @@ import dev.zenfyr.andromeda.modules.gui.gui_particles.GuiParticles;
 import dev.zenfyr.pulsar.api.client.particles.ScreenParticles;
 import dev.zenfyr.pulsar.api.util.MathUtil;
 import net.minecraft.client.Minecraft;
+import net.minecraft.client.gui.components.inventory.SlotWidget;
 import net.minecraft.client.gui.screens.inventory.AbstractContainerScreen;
 import net.minecraft.client.gui.screens.inventory.CreativeModeInventoryScreen;
 import net.minecraft.network.chat.Component;
@@ -39,7 +40,7 @@ abstract class CreativeModeInventoryScreenMixin
               shift = At.Shift.BEFORE),
       method = "slotClicked")
   private void andromeda$clickDeleteParticles(
-      Slot slot,
+      SlotWidget slotWidget,
       int slotId,
       int buttonNum,
       ContainerInput containerInput,

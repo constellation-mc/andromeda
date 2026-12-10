@@ -94,7 +94,7 @@ abstract class GuiMixin {
                 return new Vector2i((int) smoothX, (int) smoothY);
               },
               null,
-              false);
+              0);
         } finally {
           GlobalAlphaController.MODIFIER.remove();
         }

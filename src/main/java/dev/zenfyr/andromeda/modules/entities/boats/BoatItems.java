@@ -10,6 +10,7 @@ import java.util.Map;
 import java.util.function.BooleanSupplier;
 import net.fabricmc.fabric.api.creativetab.v1.CreativeModeTabEvents;
 import net.minecraft.core.Registry;
+import net.minecraft.core.dispenser.DispenseBehaviorIds;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.world.item.CreativeModeTab;
@@ -40,7 +41,10 @@ public class BoatItems {
               itemKey,
               new AndromedaBoatItem<>(
                   () -> BuiltInRegistries.ENTITY_TYPE.getValue(entityKey),
-                  new Item.Properties().setId(itemKey).stacksTo(1))));
+                  new Item.Properties()
+                      .setId(itemKey)
+                      .stacksTo(1)
+                      .dispensed(DispenseBehaviorIds.BOAT))));
         }
       });
     }

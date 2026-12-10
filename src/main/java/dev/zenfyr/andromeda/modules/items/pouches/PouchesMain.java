@@ -22,7 +22,7 @@ import net.fabricmc.fabric.api.transfer.v1.transaction.Transaction;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Registry;
 import net.minecraft.core.component.DataComponentType;
-import net.minecraft.core.dispenser.ProjectileDispenseBehavior;
+import net.minecraft.core.dispenser.DispenseBehaviorIds;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.resources.ResourceKey;
@@ -32,7 +32,6 @@ import net.minecraft.world.item.CreativeModeTabs;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.Level;
-import net.minecraft.world.level.block.DispenserBlock;
 import net.minecraft.world.level.block.entity.BlockEntity;
 import net.minecraft.world.level.block.entity.BlockEntityType;
 import net.minecraft.world.level.block.entity.ContainerOpenersCounter;
@@ -89,7 +88,12 @@ public final class PouchesMain {
       SEED_POUCH.init(Registry.register(
           BuiltInRegistries.ITEM,
           key,
-          new PouchItem(PouchEntity.Type.SEED, new Item.Properties().setId(key).stacksTo(16))));
+          new PouchItem(
+              PouchEntity.Type.SEED,
+              new Item.Properties()
+                  .setId(key)
+                  .stacksTo(16)
+                  .dispensed(DispenseBehaviorIds.DEFAULT_PROJECTILE))));
     }
 
     if (config.flowerPouch) {
@@ -98,7 +102,11 @@ public final class PouchesMain {
           BuiltInRegistries.ITEM,
           key,
           new PouchItem(
-              PouchEntity.Type.FLOWER, new Item.Properties().setId(key).stacksTo(16))));
+              PouchEntity.Type.FLOWER,
+              new Item.Properties()
+                  .setId(key)
+                  .stacksTo(16)
+                  .dispensed(DispenseBehaviorIds.DEFAULT_PROJECTILE))));
     }
 
     if (config.saplingPouch) {
@@ -107,7 +115,11 @@ public final class PouchesMain {
           BuiltInRegistries.ITEM,
           key,
           new PouchItem(
-              PouchEntity.Type.SAPLING, new Item.Properties().setId(key).stacksTo(16))));
+              PouchEntity.Type.SAPLING,
+              new Item.Properties()
+                  .setId(key)
+                  .stacksTo(16)
+                  .dispensed(DispenseBehaviorIds.DEFAULT_PROJECTILE))));
     }
 
     if (config.specialPouch) {
@@ -116,7 +128,11 @@ public final class PouchesMain {
           BuiltInRegistries.ITEM,
           key,
           new PouchItem(
-              PouchEntity.Type.CUSTOM, new Item.Properties().setId(key).stacksTo(16))));
+              PouchEntity.Type.CUSTOM,
+              new Item.Properties()
+                  .setId(key)
+                  .stacksTo(16)
+                  .dispensed(DispenseBehaviorIds.DEFAULT_PROJECTILE))));
     }
 
     var key = ResourceKey.create(BuiltInRegistries.ENTITY_TYPE.key(), id("pouch"));
@@ -151,12 +167,6 @@ public final class PouchesMain {
     if (ModuleManager.get().get("misc/creative_mode_tab").isPresent()) {
       AndromedaCreativeTab.BUS.listen(
           acceptor -> acceptor.keepers(module, new ArrayList<>(pouches)));
-    }
-
-    for (Keeper<PouchItem> pouchItemKeeper : pouches) {
-      if (pouchItemKeeper.isPresent())
-        DispenserBlock.registerBehavior(
-            pouchItemKeeper.orThrow(), new ProjectileDispenseBehavior(pouchItemKeeper.orThrow()));
     }
 
     ServerLifecycleEvents.SERVER_STARTING.register(server -> testBlocks());

@@ -94,12 +94,8 @@ abstract class BundleItemMixin {
     if (AndromedaClient.CLIENT.get(GuiParticles.CONFIG).bundleInputParticles) {
       var client = Minecraft.getInstance();
       if (client.isSameThread() && client.gui.screen() != null) {
-        int x = (int) (client.mouseHandler.xpos()
-            * (double) client.getWindow().getGuiScaledWidth()
-            / (double) client.getWindow().getScreenWidth());
-        int y = (int) (client.mouseHandler.ypos()
-            * (double) client.getWindow().getGuiScaledHeight()
-            / (double) client.getWindow().getScreenHeight());
+        int x = (int) (client.mouseHandler.getScaledXPos(client.getWindow()));
+        int y = (int) (client.mouseHandler.getScaledYPos(client.getWindow()));
 
         ScreenParticles.get(client)
             .addParticles(

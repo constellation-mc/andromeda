@@ -7,7 +7,7 @@ import dev.zenfyr.andromeda.common.Andromeda;
 import java.util.List;
 import net.fabricmc.fabric.api.resource.conditions.v1.ResourceCondition;
 import net.fabricmc.fabric.api.resource.conditions.v1.ResourceConditionType;
-import net.minecraft.resources.RegistryOps;
+import net.minecraft.core.HolderGetter;
 import org.jetbrains.annotations.Nullable;
 
 public record ModulesLoadedCondition(List<String> modules) implements ResourceCondition {
@@ -25,7 +25,7 @@ public record ModulesLoadedCondition(List<String> modules) implements ResourceCo
   }
 
   @Override
-  public boolean test(RegistryOps.@Nullable RegistryInfoLookup registryInfo) {
+  public boolean test(HolderGetter.@Nullable Provider registryInfo) {
     return modules.stream().allMatch(string -> ModuleManager.get().get(string).isPresent());
   }
 }

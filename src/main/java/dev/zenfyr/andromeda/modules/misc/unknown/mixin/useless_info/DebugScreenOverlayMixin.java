@@ -4,11 +4,11 @@ import com.llamalad7.mixinextras.sugar.Local;
 import dev.zenfyr.andromeda.bootstrap.util.mixin.MixinEnvironment;
 import dev.zenfyr.pulsar.api.platform.CEnvType;
 import dev.zenfyr.pulsar.api.util.functions.Memoize;
-import java.util.List;
 import java.util.function.Supplier;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
 import net.minecraft.client.gui.components.DebugScreenOverlay;
+import net.minecraft.client.gui.components.debug.DebugGroupContents;
 import net.minecraft.network.chat.Component;
 import org.spongepowered.asm.mixin.Final;
 import org.spongepowered.asm.mixin.Mixin;
@@ -40,8 +40,10 @@ abstract class DebugScreenOverlayMixin {
               shift = At.Shift.BEFORE),
       method = "extractRenderState")
   private void andromeda$leftText(
-      GuiGraphicsExtractor guiGraphics, CallbackInfo ci, @Local(index = 6) List<String> list) {
+      GuiGraphicsExtractor guiGraphics,
+      CallbackInfo ci,
+      @Local(name = "leftPriority") DebugGroupContents list) {
     if (this.minecraft.debugEntries.isOverlayVisible() && SPLASH.get() != null)
-      list.add(SPLASH.get().getString());
+      list.lines().add(SPLASH.get().getString());
   }
 }

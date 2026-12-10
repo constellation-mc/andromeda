@@ -5,13 +5,7 @@ import dev.zenfyr.pulsar.api.util.MakeSure;
 import java.util.List;
 import java.util.function.Predicate;
 import java.util.function.Supplier;
-import net.minecraft.core.BlockPos;
-import net.minecraft.core.Direction;
-import net.minecraft.core.dispenser.BlockSource;
-import net.minecraft.core.dispenser.DefaultDispenseItemBehavior;
-import net.minecraft.server.level.ServerLevel;
 import net.minecraft.stats.Stats;
-import net.minecraft.tags.FluidTags;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.InteractionResult;
 import net.minecraft.world.entity.Entity;
@@ -24,7 +18,6 @@ import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.ClipContext;
 import net.minecraft.world.level.Level;
-import net.minecraft.world.level.block.DispenserBlock;
 import net.minecraft.world.level.gameevent.GameEvent;
 import net.minecraft.world.phys.AABB;
 import net.minecraft.world.phys.HitResult;
@@ -39,7 +32,6 @@ public class AndromedaBoatItem<T extends AbstractBoat> extends Item {
   public AndromedaBoatItem(Supplier<EntityType<?>> keeper, Properties settings) {
     super(settings);
     this.keeper = keeper;
-    DispenserBlock.registerBehavior(this, new BoatDispenseBehavior());
   }
 
   @Override
@@ -88,46 +80,6 @@ public class AndromedaBoatItem<T extends AbstractBoat> extends Item {
       } else {
         return InteractionResult.PASS;
       }
-    }
-  }
-
-  private class BoatDispenseBehavior extends DefaultDispenseItemBehavior {
-
-    private final DefaultDispenseItemBehavior itemDispenser;
-
-    public BoatDispenseBehavior() {
-      this.itemDispenser = new DefaultDispenseItemBehavior();
-    }
-
-    @Override
-    protected ItemStack execute(BlockSource pointer, ItemStack stack) {
-      Direction direction = pointer.state().getValue(DispenserBlock.FACING);
-      ServerLevel level = pointer.level();
-      double d = 0.5625 + AndromedaBoatItem.this.keeper.get().getWidth() / 2.0;
-      double e = pointer.center().x() + direction.getStepX() * d;
-      double f = pointer.center().y() + direction.getStepY() * 1.125F;
-      double g = pointer.center().z() + direction.getStepZ() * d;
-      BlockPos blockPos = pointer.pos().relative(direction);
-      double h;
-      if (level.getFluidState(blockPos).is(FluidTags.WATER)) {
-        h = 1.0;
-      } else {
-        if (!level.getBlockState(blockPos).isAir()
-            || !level.getFluidState(blockPos.below()).is(FluidTags.WATER)) {
-          return this.itemDispenser.dispense(pointer, stack);
-        }
-        h = 0.0;
-      }
-
-      T boatEntity = (T) MakeSure.notNull(
-          AndromedaBoatItem.this.keeper.get().create(level, EntitySpawnReason.DISPENSER));
-      boatEntity.setPos(e, f + h, g);
-
-      boatEntity.setYRot(direction.toYRot());
-
-      level.addFreshEntity(boatEntity);
-      stack.shrink(1);
-      return stack;
     }
   }
 }

@@ -10,7 +10,6 @@ import java.util.Optional;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.component.DataComponents;
 import net.minecraft.world.entity.EntitySpawnReason;
-import net.minecraft.world.entity.EntityTypes;
 import net.minecraft.world.entity.vehicle.minecart.AbstractMinecart;
 import net.minecraft.world.entity.vehicle.minecart.MinecartChest;
 import net.minecraft.world.entity.vehicle.minecart.MinecartFurnace;
@@ -36,8 +35,8 @@ public class PlaceBehaviorHandler {
 
   public static void init() {
     registerPlaceBehavior(Items.CHEST_MINECART, (stack, world, d, e, f, g, pos) -> {
-      MinecartChest chestMinecart = AbstractMinecart.createMinecart(
-          world, d, e + g, f, EntityTypes.CHEST_MINECART, EntitySpawnReason.DISPENSER, stack, null);
+      MinecartChest chestMinecart = (MinecartChest) AbstractMinecart.createMinecart(
+          world, d, e + g, f, EntitySpawnReason.DISPENSER, stack, null);
 
       var nbt = stack.get(DataComponents.ENTITY_DATA);
       if (nbt != null) NbtUtil.readInventoryFromTag(nbt.copyTagWithoutId(), chestMinecart);
@@ -45,15 +44,8 @@ public class PlaceBehaviorHandler {
     });
 
     registerPlaceBehavior(Items.HOPPER_MINECART, (stack, world, d, e, f, g, pos) -> {
-      MinecartHopper hopperMinecart = AbstractMinecart.createMinecart(
-          world,
-          d,
-          e + g,
-          f,
-          EntityTypes.HOPPER_MINECART,
-          EntitySpawnReason.DISPENSER,
-          stack,
-          null);
+      MinecartHopper hopperMinecart = (MinecartHopper) AbstractMinecart.createMinecart(
+          world, d, e + g, f, EntitySpawnReason.DISPENSER, stack, null);
 
       var nbt = stack.get(DataComponents.ENTITY_DATA);
       if (nbt != null) NbtUtil.readInventoryFromTag(nbt.copyTagWithoutId(), hopperMinecart);
@@ -61,15 +53,8 @@ public class PlaceBehaviorHandler {
     });
 
     registerPlaceBehavior(Items.FURNACE_MINECART, (stack, world, d, e, f, g, pos) -> {
-      MinecartFurnace furnaceMinecart = AbstractMinecart.createMinecart(
-          world,
-          d,
-          e + g,
-          f,
-          EntityTypes.FURNACE_MINECART,
-          EntitySpawnReason.DISPENSER,
-          stack,
-          null);
+      MinecartFurnace furnaceMinecart = (MinecartFurnace) AbstractMinecart.createMinecart(
+          world, d, e + g, f, EntitySpawnReason.DISPENSER, stack, null);
 
       var nbt = stack.get(DataComponents.ENTITY_DATA);
       if (nbt != null) {

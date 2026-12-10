@@ -5,8 +5,8 @@ import dev.zenfyr.andromeda.common.Andromeda;
 import java.util.List;
 import net.fabricmc.fabric.api.resource.conditions.v1.ResourceCondition;
 import net.fabricmc.fabric.api.resource.conditions.v1.ResourceConditionType;
+import net.minecraft.core.HolderGetter;
 import net.minecraft.core.registries.BuiltInRegistries;
-import net.minecraft.resources.RegistryOps;
 import net.minecraft.resources.ResourceKey;
 import net.minecraft.world.item.Item;
 import org.jetbrains.annotations.Nullable;
@@ -27,7 +27,7 @@ public record ItemsRegisteredCondition(List<ResourceKey<Item>> keys) implements 
   }
 
   @Override
-  public boolean test(RegistryOps.@Nullable RegistryInfoLookup registryLookup) {
+  public boolean test(HolderGetter.@Nullable Provider registryLookup) {
     return keys.stream().allMatch(BuiltInRegistries.ITEM::containsKey);
   }
 }

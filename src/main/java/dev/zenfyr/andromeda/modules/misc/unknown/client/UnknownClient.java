@@ -11,12 +11,8 @@ public class UnknownClient {
 
   public static void roseParticles() {
     var client = Minecraft.getInstance();
-    int x = (int) (client.mouseHandler.xpos()
-        * (double) client.getWindow().getGuiScaledWidth()
-        / (double) client.getWindow().getScreenWidth());
-    int y = (int) (client.mouseHandler.ypos()
-        * (double) client.getWindow().getGuiScaledHeight()
-        / (double) client.getWindow().getScreenHeight());
+    int x = (int) (client.mouseHandler.getScaledXPos(client.getWindow()));
+    int y = (int) (client.mouseHandler.getScaledYPos(client.getWindow()));
     ScreenParticles.get(client)
         .addParticles(
             client.gui.screen(),

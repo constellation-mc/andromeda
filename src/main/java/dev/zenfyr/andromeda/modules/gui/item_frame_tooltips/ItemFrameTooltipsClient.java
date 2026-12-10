@@ -56,16 +56,15 @@ public class ItemFrameTooltipsClient {
   }
 
   private void inGameTooltips() {
-    HudElementRegistry.attachElementAfter(
-        VanillaHudElements.CROSSHAIR, TOOLTIP_HUD, (context, tickCounter) -> {
-          if (Minecraft.getInstance().gui.screen() == null) {
-            var client = Minecraft.getInstance();
+    HudElementRegistry.attachElementAfter(VanillaHudElements.CROSSHAIR, TOOLTIP_HUD, (context) -> {
+      if (Minecraft.getInstance().gui.screen() == null) {
+        var client = Minecraft.getInstance();
 
-            if (action != null) {
-              renderFromComponents(client, context, action.get());
-            }
-          }
-        });
+        if (action != null) {
+          renderFromComponents(client, context, action.get());
+        }
+      }
+    });
 
     registerEntityTooltip(
         entityHitResult -> entityHitResult.getEntity() instanceof ItemFrame ife
@@ -138,7 +137,7 @@ public class ItemFrameTooltipsClient {
             return new Vector2i((int) smoothX, y);
           },
           null,
-          false);
+          0);
     } finally {
       GlobalAlphaController.MODIFIER.remove();
     }
